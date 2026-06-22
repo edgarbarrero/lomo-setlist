@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setlist de Canciones</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --btn-bg: #ffffff;
+            --btn-border: #e2e8f0;
+            --color-intro: #e0f2fe;
+            --color-intro-border: #0284c7;
+            --color-estrofa: #fef3c7;
+            --color-estrofa-border: #d97706;
+            --color-estribillo: #fce7f3;
+            --color-estribillo-border: #db2777;
+            --color-otro: #f1f5f9;
+            --color-otro-border: #475569;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); padding: 16px; padding-bottom: 40px; }
+        h1 { text-align: center; font-size: 1.6rem; margin: 15px 0 25px 0; color: #0f172a; font-weight: 800; }
+        .btn-cancion { display: block; width: 100%; background-color: var(--btn-bg); border: 1px solid var(--btn-border); border-radius: 14px; padding: 20px 16px; font-size: 1.15rem; font-weight: 700; text-align: left; color: var(--text-color); box-shadow: 0 1px 3px rgba(0,0,0,0.04); cursor: pointer; margin-bottom: 12px; -webkit-tap-highlight-color: transparent; }
+        .btn-cancion:active { background-color: #f1f5f9; transform: scale(0.99); }
+        .num-cancion { background-color: #0f172a; color: white; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; margin-right: 12px; vertical-align: middle; }
+        .vista-cancion { display: none; }
+        .btn-volver { background-color: #0f172a; color: white; border: none; padding: 12px 18px; border-radius: 10px; font-size: 0.95rem; font-weight: bold; margin-bottom: 25px; cursor: pointer; display: inline-block; }
+        .titulo-cancion { font-size: 1.6rem; margin-bottom: 20px; border-bottom: 3px solid #0f172a; padding-bottom: 10px; color: #0f172a; font-weight: 800; }
+        .bloque { display: block; padding: 14px 16px; border-radius: 10px; margin-bottom: 12px; border-left: 6px solid var(--color-otro-border); background-color: var(--color-otro); }
+        .bloque.intro { background-color: var(--color-intro); border-left-color: var(--color-intro-border); }
+        .bloque.estrofa { background-color: var(--color-estrofa); border-left-color: var(--color-estrofa-border); }
+        .bloque.estribillo { background-color: var(--color-estribillo); border-left-color: var(--color-estribillo-border); }
+        .bloque-nombre { font-weight: 800; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .comentario { font-style: italic; font-size: 0.95rem; color: #475569; margin-top: 2px; }
+    </style>
+</head>
+<body>
+    <div id="vista-principal">
+        <h1>Lista de Canciones</h1>
+        <div class="lista-canciones">
+            <button class="btn-cancion" onclick="verCancion('c1')"><span class="num-cancion">1</span> Malamente</button>
+            <button class="btn-cancion" onclick="verCancion('c2')"><span class="num-cancion">2</span> Besito esquimal</button>
+            <button class="btn-cancion" onclick="verCancion('c3')"><span class="num-cancion">3</span> Radiohead</button>
+            <button class="btn-cancion" onclick="verCancion('c4')"><span class="num-cancion">4</span> Jabalí</button>
+            <button class="btn-cancion" onclick="verCancion('c5')"><span class="num-cancion">5</span> Jack and Jones</button>
+            <button class="btn-cancion" onclick="verCancion('c6')"><span class="num-cancion">6</span> Remember</button>
+            <button class="btn-cancion" onclick="verCancion('c7')"><span class="num-cancion">7</span> Amor transespecie</button>
+            <button class="btn-cancion" onclick="verCancion('c8')"><span class="num-cancion">8</span> Dile a papá</button>
+            <button class="btn-cancion" onclick="verCancion('c9')"><span class="num-cancion">9</span> Demoler</button>
+            <button class="btn-cancion" onclick="verCancion('c10')"><span class="num-cancion">10</span> Viva yo y mi caballo</button>
+            <button class="btn-cancion" onclick="verCancion('c11')"><span class="num-cancion">11</span> ALDI</button>
+            <button class="btn-cancion" onclick="verCancion('c12')"><span class="num-cancion">12</span> El bajista de mi grupo...</button>
+            <button class="btn-cancion" onclick="verCancion('c13')"><span class="num-cancion">13</span> Chorizo</button>
+        </div>
+    </div>
+    <div id="vista-detalle" class="vista-cancion">
+        <button class="btn-volver" onclick="volverAtras()">← Volver al listado</button>
+        <h2 id="detalle-titulo" class="titulo-cancion"></h2>
+        <div id="detalle-contenido"></div>
+    </div>
+    <script>
+        const canciones = {
+            c1: { titulo: "1.- Malamente", estructura: [{ tipo: "intro", nota: "sonido cristal" }, { tipo: "estribillo" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "otro", nombre: "puente + bossa" }, { tipo: "estribillo" }] },
+            c2: { titulo: "2.- Besito esquimal", estructura: [{ tipo: "intro", nota: "2 bajo + 2 todos" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "estrofa" }, { tipo: "estribillo", nota: "final con golpes" }] },
+            c3: { titulo: "3.- Radiohead", estructura: [{ tipo: "intro", nota: "me enamoré / 1 sol" }, { tipo: "estrofa", nota: "x2 [yo te ayudo a olvidar]" }, { tipo: "estribillo", nota: "[ni me hagas más daño]" }, { tipo: "estrofa", nota: "[yo sequía de ti enamorada]" }, { tipo: "estribillo", nota: "x2" }, { tipo: "estrofa", nota: "[soy honesta con él y contigo]" }] },
+            c4: { titulo: "4.- Jabalí", estructura: [{ tipo: "intro", nota: "sonido" }, { tipo: "estrofa", nota: "puente en La" }, { tipo: "otro", nombre: "puente", nota: "en La" }, { tipo: "estrofa", nota: "San chinchón x2" }, { tipo: "estrofa", nota: "jazz" }, { tipo: "estrofa", nota: "7291" }] },
+            c5: { titulo: "5.- Jack and Jones", estructura: [{ tipo: "intro", nota: "x2 guitarra y bajo" }, { tipo: "otro", nombre: "instrumental", nota: "x4" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "otro", nombre: "acabo" }, { tipo: "otro", nombre: "instrumental", nota: "x4" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "otro", nombre: "acabo" }] },
+            c6: { titulo: "6.- Remember", estructura: [{ tipo: "intro", nota: "2 bajo y 2 todos" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "otro", nombre: "punteo" }, { tipo: "estrofa", nota: "con parón" }, { tipo: "estribillo", nota: "final largo" }] },
+            c7: { titulo: "7.- Amor transespecie", estructura: [{ tipo: "intro", nota: "+ sonido" }, { tipo: "estribillo" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "estrofa", nota: "con parón" }, { tipo: "estribillo" }, { tipo: "otro", nombre: "punteo" }, { tipo: "estribillo" }] },
+            c8: { titulo: "8.- Dile a papá", estructura: [{ tipo: "intro", nota: "tañín" }, { tipo: "estribillo" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "otro", nombre: "segundo estribillo" }, { tipo: "estrofa", nota: "larga" }, { tipo: "otro", nombre: "segundo estribillo" }, { tipo: "estribillo", nota: "x2" }] },
+            c9: { titulo: "9.- Demoler", estructura: [{ tipo: "otro", nombre: "letra", nota: "Ta ta ta ta / echemos... / me gusta..." }, { tipo: "otro", nombre: "letra", nota: "ta ta ta ta / echemos..." }] },
+            c10: { titulo: "10.- Viva yo y mi caballo", estructura: [{ tipo: "otro", nombre: "letra", nota: "nos dicen/es la verdad / por mi forma de vestir / yo creo que no hay que pensar / porque me ha dado por cantar" }] },
+            c11: { titulo: "11.- ALDI", estructura: [{ tipo: "intro", nota: "/señora, que si quiere bolsa" }, { tipo: "estrofa", nota: "x2" }, { tipo: "estribillo", nota: "x2" }, { tipo: "estrofa", nota: "x2" }, { tipo: "estribillo", nota: "x2" }, { tipo: "otro", nombre: "puente", nota: "canario" }, { tipo: "otro", nombre: "puente", nota: "berenjena" }, { tipo: "estrofa", nota: "x2" }, { tipo: "estribillo", nota: "x2" }, { tipo: "otro", nombre: "final", nota: "/tarjeta o efectivo/golpe" }] },
+            c12: { titulo: "12.- El bajista de mi grupo es Leticia Sabater", estructura: [{ tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "estrofa" }, { tipo: "estribillo" }, { tipo: "otro", nombre: "puente", nota: "2 instrumental + 4 coros" }, { tipo: "estribillo" }, { tipo: "otro", nombre: "final", nota: "solo Cesar" }] },
+            c13: { titulo: "13.- Chorizo", estructura: [{ tipo: "otro", nombre: "Anotación", nota: "Solo el título anotado en la lista" }] }
+        };
+        function verCancion(id) {
+            const cancion = canciones[id];
+            document.getElementById('detalle-titulo').innerText = cancion.titulo;
+            const contenedor = document.getElementById('detalle-contenido');
+            contenedor.innerHTML = '';
+            cancion.estructura.forEach(parte => {
+                const div = document.createElement('div');
+                div.className = `bloque ${parte.tipo}`;
+                let nombreMostrar = parte.nombre ? parte.nombre : parte.tipo;
+                let htmlInterno = `<div class="bloque-nombre">${nombreMostrar}</div>`;
+                if(parte.nota) htmlInterno += `<div class="comentario">// ${parte.nota}</div>`;
+                div.innerHTML = htmlInterno;
+                contenedor.appendChild(div);
+            });
+            document.getElementById('vista-principal').style.display = 'none';
+            document.getElementById('vista-detalle').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        function volverAtras() {
+            document.getElementById('vista-principal').style.display = 'block';
+            document.getElementById('vista-detalle').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
